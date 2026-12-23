@@ -171,7 +171,7 @@ function genpsd_request(
 
         $reqHeaders = [
             'Authorization: Bearer ' . $apiKey,
-            'User-Agent: HoldcoolLayersDemo/1.0 (+https://open.genpsd.com/docs)',
+            'User-Agent: GenPsdLayersDemo/1.0 (+https://open.genpsd.com/docs)',
             'Accept: application/json, application/zip, */*',
         ];
         foreach ($headers as $h) {

@@ -7,7 +7,7 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("holdcool_theme");
+          var t = localStorage.getItem("genpsd_theme") || localStorage.getItem("holdcool_theme");
           if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
       })();

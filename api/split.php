@@ -60,7 +60,7 @@ if ($target !== '') {
     $fields['target_layers'] = $target;
 }
 
-$boundary = '----HoldcoolBoundary' . bin2hex(random_bytes(8));
+$boundary = '----GenPsdBoundary' . bin2hex(random_bytes(8));
 $payload = '';
 foreach ($fields as $key => $value) {
     $payload .= "--{$boundary}\r\n";

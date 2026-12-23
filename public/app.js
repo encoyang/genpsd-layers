@@ -1,9 +1,29 @@
 const MAX_BYTES = 20 * 1024 * 1024;
 const POLL_MS = 4000;
-const HISTORY_KEY = "holdcool_projects_v1";
+const HISTORY_KEY = "genpsd_projects_v1";
 const HISTORY_MAX = 40;
-const THEME_KEY = "holdcool_theme";
-const API_KEY_STORAGE = "holdcool_genpsd_key";
+const THEME_KEY = "genpsd_theme";
+const API_KEY_STORAGE = "genpsd_api_key";
+
+/** Move legacy holdcool_* keys once so existing local data still works. */
+(function migrateLegacyStorage() {
+  const pairs = [
+    ["holdcool_projects_v1", HISTORY_KEY],
+    ["holdcool_theme", THEME_KEY],
+    ["holdcool_genpsd_key", API_KEY_STORAGE],
+  ];
+  try {
+    for (const [from, to] of pairs) {
+      if (localStorage.getItem(to) != null) continue;
+      const value = localStorage.getItem(from);
+      if (value == null) continue;
+      localStorage.setItem(to, value);
+      localStorage.removeItem(from);
+    }
+  } catch (_) {
+    /* ignore quota / private mode */
+  }
+})();
 
 const els = {
   hero: document.getElementById("hero"),
