@@ -32,8 +32,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<YOU>/genpsd-layers-demo.git
-cd genpsd-layers-demo
+git clone https://github.com/encoyang/genpsd-layers.git
+cd genpsd-layers
 
 # 可选：复制端口配置
 cp .env.example .env   # 默认 PORT=3000
